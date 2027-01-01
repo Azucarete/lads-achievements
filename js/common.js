@@ -85,7 +85,15 @@ document.addEventListener('click',e=>{if(tip&&!e.target.closest('.hid'))shut()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut(true)});
 
 // backup
-const backup=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,done:[...done],names})],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='deepspace-achievements-backup.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+// on a phone, the share menu (Files, Drive, a message...); elsewhere, a download. The plain type is so that
+// no browser opens it as a page of text, which some phones did
+const backup=async()=>{
+  const text=JSON.stringify({app:KEY,done:[...done],names}),name='deepspace-achievements-backup';
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)for(const [end,type] of [['json','application/json'],['txt','text/plain']]){
+    const files=[new File([text],name+'.'+end,{type})];
+    if(navigator.canShare({files}))try{await navigator.share({files});return toast('Backup ready')}catch(e){if(e.name==='AbortError')return;break}}
+  const u=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'})),l=document.createElement('a');l.href=u;l.download=name+'.json';l.hidden=true;document.body.append(l);l.click();l.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Backup saved in your downloads')};
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{if(f.size>1e6)throw 0;const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.done))throw 0;const prev=snap();done=clean(d.done);for(const[k,v]of Object.entries(d.names||{}))if(byId.get(+k)?.u&&typeof v==='string')names[k]=v.slice(0,80);A.forEach(index);save();refresh();toast(`Backup loaded, ${done.size} unlocked`,()=>restore(prev))}
   catch{toast('That file is not a backup from this page')}};

@@ -3,6 +3,11 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.2.1] - 2027-01-01
+
+### Fixed
+- "Save backup" opened a page of text on some phones. Now it opens the share menu there, and always downloads a file elsewhere.
+
 ## [1.2.0] - 2027-01-01
 
 ### Added
