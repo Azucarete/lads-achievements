@@ -3,6 +3,12 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.2.0] - 2027-01-01
+
+### Added
+- Install it as an app on Android, iPhone, iPad or a computer, with the steps on the start page.
+- Works without a connection, and updates itself when there is a new version.
+
 ## [1.1.1] - 2027-01-01
 
 ### Added

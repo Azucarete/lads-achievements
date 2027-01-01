@@ -34,6 +34,7 @@
 - **Fill it from a video:** record the Achievements screen in the game and the page reads it and ticks what you have. The video is read on your device and never uploaded.
 - **Find anything:** search, and filter by category, by love interest or by what you are missing.
 - **Take it with you:** a link or a backup file moves your progress to another browser or device.
+- **Keep it as an app:** install it on a phone or a computer. It works without a connection and updates itself.
 - **What's new:** the latest achievements by date, and how many arrived since your last visit.
 - **Light, dark or automatic,** on computer, tablet and phone.
 
@@ -68,6 +69,8 @@ js/achievements.js    The data, one achievement per line (its fields are explain
 js/                   start.js and common.js (every page), home.js, list.js, video.js (reads the video)
 reader/               Tesseract.js 7 and its English data
 css/site.css          The design
+sw.js                 Lets it work without a connection (its file list is written when publishing)
+manifest.webmanifest  Name and icons of the app, in app/
 icons/ art/ font/     Reward icons, artwork and typeface
 assets/               Screenshots for this README
 .github/              Checks the list and publishes the site

@@ -137,3 +137,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-link],[dat
   t.closest('dialog')?.close();
   if('link' in t.dataset)copyLink();else if('load' in t.dataset)$('#file').click();else backup()});
 if(!document.querySelector('[src$="home.js"],[src$="list.js"]'))arrive();
+
+// works without a connection, and as an app. A new version loads by itself if nothing would be lost
+if('serviceWorker' in navigator&&!DISK){
+  const had=!!navigator.serviceWorker.controller;let once=false;
+  navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!once&&scrollY<80&&!document.querySelector('dialog[open]')&&!$('#q')?.value){once=true;location.reload()}})}
