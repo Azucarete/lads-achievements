@@ -268,6 +268,8 @@ footer h2{font-size:17px;margin-bottom:6px}footer p{margin:0 0 10px}
 .drop.over,.drop:focus-within{outline:2px solid var(--on);outline-offset:2px}
 @media(pointer:coarse){.drop span{display:none}.drop b{align-self:center}}
 .vbar{height:8px;margin:12px 0 16px;background:var(--line)}.vbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.vbar{overflow:hidden}.vbar.wait i{width:34%}@media(prefers-reduced-motion:no-preference){.vbar.wait i{animation:go 1.3s ease-in-out infinite alternate}}@keyframes go{to{transform:translateX(194%)}}
+.db .vnow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:1.5em;margin:0 0 14px;color:var(--ink);font-variant-numeric:tabular-nums}
 #vSay{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
 .db .vr{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 2px;border-top:1px solid var(--line);font-size:16px;cursor:pointer}.vr small{display:block;font-size:14px;color:var(--soft)}
 .db .vr input{flex:none;width:20px;height:20px;margin:2px 0 0;padding:0;accent-color:var(--on)}

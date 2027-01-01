@@ -31,21 +31,26 @@ function who(title,rest){
   return alone||best.s>=.66&&best.s-second>=.03?best:null}
 
 // ---- what one picture says
-// a slash is often read as 1 or lost: 24/0119 is 24/01/19
-const DATE=/(^|\D)\d\d\s?[\/|]\s?\d[\dA-Za-z\/|' ]{1,5}/, GO=/(^|\s)G[O0Q](\s|$)|in progress/i, COUNT=/[\d,]+\s?\/\s?[\d,]+\s*$/;
-function understand(lines,high){
-  const L=lines.map(l=>({x:l.text.trim(),y:l.bbox.y0,b:l.bbox.y1})).filter(l=>l.x),hits=[];
+// year, month and something of the day, because a slash is often read as 1 or lost: 24/0119 is 24/01/19.
+// A counter such as 61/100 or 20/50 must never pass for a date
+const DATE=/(^|\D)2[3-9]\s?[\/|]\s?(?:0[\dIlO]|1[0-2])\s?(?:[\/|]\s?\S|[0-3]?\d?[1-9A-Za-z])/, GO=/^G[O0Q]$/, COUNT=/([\d,]+\s?\/\s?[\d,]+|\s(on|01|071))\s*$/; // 0/1 is often read as "on"
+// the button is on the right: further left, "Go" is a reward picture read as letters
+const button=(l,from)=>/in progress/i.test(l.text)||l.words.some(w=>GO.test(w.text)&&w.bbox.x0>from);
+function understand(lines,high,wide){
+  const L=lines.map(l=>({x:l.text.trim(),y:l.bbox.y0,go:button(l,wide*.56)})).filter(l=>l.x),hits=[];
   for(let i=0;i<L.length;i++){const l=L[i];if(DATE.test(l.x))continue;
     const count=COUNT.test(l.x),title=l.x.replace(COUNT,'');let rest='';
-    for(let j=i+1;j<L.length&&j<i+5&&L[j].y-l.y<high*.16;j++){if(DATE.test(L[j].x)||GO.test(L[j].x)||!/[a-z]{3}|^\W*\d{1,3}\W*$/.test(L[j].x))break;rest+=' '+L[j].x}
+    for(let j=i+1;j<L.length&&j<i+5&&L[j].y-l.y<high*.16;j++){if(DATE.test(L[j].x)||L[j].go||!(j===i+1?/[a-z]{3}/i:/[a-z]{3}|^\W*\d{1,3}\W*$/).test(L[j].x))break;rest+=' '+L[j].x}
     const w=who(title,rest);if(w)hits.push({...w,i,y:l.y,count})}
   hits.forEach((h,n)=>{const next=hits[n+1],to=next?next.i:L.length;h.to=next?next.y:h.y+high*.3;h.st=h.count?'todo':'';
-    for(let j=h.i+1;j<to&&!h.st;j++){if(L[j].y-h.y>high*.32)break;if(DATE.test(L[j].x))h.st='done';else if(GO.test(L[j].x))h.st='todo'}});
+    for(let j=h.i+1;j<to&&L[j].y-h.y<=high*.32&&h.st!=='done'&&!h.count;j++){
+      if(/[a-z]{3}.*\d\s?\/\s?[\d,]+\s*$/i.test(L[j].x)&&!DATE.test(L[j].x)){h.to=L[j].y;break} // the next achievement, with its counter
+      if(DATE.test(L[j].x))h.st='done';else if(L[j].go)h.st='todo'}});
   return hits}
 // second look, only at the right side, where the date or the button is
 function again(hits,lines,scale){
   for(const l of lines){const y=l.bbox.y0/scale,h=hits.find(h=>!h.st&&y>h.y&&y<h.to);if(!h)continue;
-    if(DATE.test(l.text))h.st='done';else if(GO.test(l.text))h.st='todo'}}
+    if(DATE.test(l.text))h.st='done';else if(button(l,90))h.st='todo'}}
 
 // ---- the picture
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -62,10 +67,12 @@ function clean(src,x,y,w,h,W,force=4.2){
 const TW=64,TH=260;
 function thumb(v,box){const c=canvas(TW,TH),k=c.getContext('2d',{willReadFrequently:true});k.drawImage(v,...box,0,0,TW,TH);const d=k.getImageData(0,0,TW,TH).data,o=new Float32Array(TW*TH);
   for(let j=1;j<TH;j++)for(let i=0;i<TW;i++){const p=(j*TW+i)*4,q=p-TW*4;o[j*TW+i]=d[p]+d[p+1]-d[q]-d[q+1]}return o}
-function moved(a,b){let top=-1,at=0;const M=Math.round(TH*.62);
+function moved(a,b){let top=-1,at=0;const all=[];const M=Math.round(TH*.62);
   for(let s=-M;s<=M;s++){let x=0,y=0,z=0;for(let j=Math.max(1,-s);j<Math.min(TH,TH-s);j+=1){const p=(j+s)*TW,q=j*TW;for(let i=0;i<TW;i+=2){const m=a[p+i],n=b[q+i];x+=m*n;y+=m*m;z+=n*n}}
-    const r=x/Math.sqrt(y*z+1);if(r>top){top=r;at=s}}
-  return {part:Math.abs(at)/TH,sure:top>.55}}
+    const r=x/Math.sqrt(y*z+1);all.push([s,r]);if(r>top){top=r;at=s}}
+  // a run of almost equal achievements fits in more than one place: then it is not to be trusted
+  const twin=all.some(([s,r])=>Math.abs(s-at)>TH*.1&&r>top-.12);
+  return {part:Math.abs(at)/TH,sure:top>.55&&!twin}}
 
 const seek=(v,t)=>new Promise((ok,no)=>{const end=()=>{clearTimeout(k);v.removeEventListener('seeked',end);ok()},k=setTimeout(()=>{v.removeEventListener('seeked',end);no(Error('video'))},15000);v.addEventListener('seeked',end);v.currentTime=t});
 
@@ -85,7 +92,7 @@ window.readVideo=async(file,{progress=()=>{},signal}={})=>{
     const first=await hire().catch(hire).catch(()=>{throw Error('reader')});stop();
     const lines=async(w,c)=>{const r=await w.recognize(c,{},{blocks:true,text:false});return (r.data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines))};
     // where the list is: to the right of the tabs (All, Progress, Training...)
-    let box=null;await first.setParameters({tessedit_pageseg_mode:'11'});
+    progress({step:'find'});let box=null;await first.setParameters({tessedit_pageseg_mode:'11'});
     for(const p of [.03,.3,.6,.9]){await seek(v,long*p);stop();
       const c=clean(v,0,0,W,H,1100),K=W/1100,words=(await lines(first,c)).flatMap(l=>l.words).map(w=>({x:w.text.toLowerCase().replace(/[^a-z]/g,''),b:w.bbox}));
       const tabs=words.filter(w=>TABS.includes(w.x)&&w.b.x0*K<W*.4);
@@ -100,7 +107,7 @@ window.readVideo=async(file,{progress=()=>{},signal}={})=>{
     const seen=new Map();let trouble=null;
     const tell=({a,st})=>{const o=seen.get(a.id)||{done:0,todo:0,n:0};o.n++;if(st)o[st]++;seen.set(a.id,o)};
     const read=async raw=>{while(!idle.length){await new Promise(r=>wait.push(r));stop()}
-      const w=idle.pop(),c=clean(raw,0,0,raw.width,raw.height,1050),job=lines(w,c).then(async l=>{const hits=understand(l,c.width*1.9);
+      const w=idle.pop(),c=clean(raw,0,0,raw.width,raw.height,1050),job=lines(w,c).then(async l=>{const hits=understand(l,c.width*1.9,c.width);
         if(!over&&hits.some(h=>!h.st)){const x=raw.width*.52,W2=880,k=W2/(raw.width-x)/(1050/raw.width);again(hits,await lines(w,clean(raw,x,0,raw.width-x,raw.height,W2,9)),k)}
         hits.forEach(tell)}).catch(e=>{trouble=e}).finally(()=>{idle.push(w);busy.delete(job);wait.shift()?.()});busy.add(job)};
     let t=0,prev=0,dt=.5,last=null;
@@ -112,7 +119,7 @@ window.readVideo=async(file,{progress=()=>{},signal}={})=>{
       progress({step:'read',part:Math.min(.99,t/long),found:[...seen.values()].filter(o=>o.done>o.todo).length})}
     await Promise.all(busy);stop();
     if(!seen.size)throw Error('screen');
-    return new Map([...seen].map(([id,o])=>[id,o.done>o.todo?'done':o.todo?'todo':'']))
+    return new Map([...seen].map(([id,o])=>[id,o.done>o.todo?'done':o.todo&&!o.done?'todo':'']))
   }finally{over=true;
     // let each reader finish its piece: closing one halfway leaves an error behind
     Promise.allSettled([...busy]).then(()=>setTimeout(()=>crew.forEach(w=>w.terminate()),300));

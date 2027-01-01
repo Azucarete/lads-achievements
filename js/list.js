@@ -96,18 +96,32 @@ const count=()=>{const n=$('#vList').querySelectorAll(':checked').length;$('#vTi
 async function start(file){
   if(!file||halt)return;
   if(DISK){$('#vErr').textContent='This only works on the published site, not on a copy opened from disk.';return step(4)}
-  const me=halt=new AbortController();step(2);$('#vBar').style.width='0';$('#vSay').textContent='Getting ready';
+  const me=halt=new AbortController();let from=0;step(2);
+  // before the reading starts there is no percentage: the bar just moves
+  const wait=t=>{$('#vBox').classList.add('wait');$('#vBox').removeAttribute('aria-valuenow');$('#vBar').style.width='';$('#vSay').textContent=t;$('#vFound').textContent=$('#vLeft').textContent=''};
+  wait('Opening the video');
   try{awake=await navigator.wakeLock?.request('screen')}catch{}
   try{
     await script();
-    const got=await readVideo(file,{signal:me.signal,progress:p=>{if(p.step!=='read')return;$('#vBar').style.width=100*p.part+'%';$('#vSay').textContent=`Reading, ${Math.round(100*p.part)}%. ${p.found} unlocked so far`}});
+    const got=await readVideo(file,{signal:me.signal,progress:p=>{
+      if(p.step==='load')return wait('Loading the text reader');
+      if(p.step==='find')return wait('Looking for your list');
+      from||=performance.now();const n=Math.round(100*p.part),gone=(performance.now()-from)/1000,left=gone/p.part-gone;
+      $('#vBox').classList.remove('wait');$('#vBox').setAttribute('aria-valuenow',n);$('#vBar').style.width=100*p.part+'%';
+      if($('#vSay').textContent!=='Reading your video')$('#vSay').textContent='Reading your video';
+      $('#vFound').textContent=`${n}%, ${p.found} unlocked so far`;
+      $('#vLeft').textContent=gone<8?'':left>75?`About ${Math.round(left/60)} minute${left<90?'':'s'} left`:left>12?'About a minute left':'Almost done'}});
     if(me.signal.aborted)return;
     const have=new Set([...got].filter(x=>x[1]==='done').map(x=>x[0]));
     // a later level means the earlier ones are unlocked too
     for(const id of [...have]){const a=byId.get(id);if(a.k)chains[a.k].forEach(b=>b.v<a.v&&have.add(b.id))}
-    const fresh=A.filter(a=>have.has(a.id)&&!done.has(a.id)),maybe=A.filter(a=>got.get(a.id)===''&&!have.has(a.id)&&!done.has(a.id));
-    $('#vSum').textContent=`We found ${have.size} unlocked achievements. ${fresh.length===have.size?'':fresh.length?`${fresh.length} of them were not ticked yet. `:'You had already ticked all of them. '}${fresh.length?'Untick any that is wrong. A few may be missing, so have a look at your list afterwards.':''}`;
-    $('#vList').innerHTML=(fresh.length?`<h3>To tick<span>${fresh.length}</span></h3>${fresh.map(a=>row(a,true)).join('')}`:'')+(maybe.length?`<h3>Not sure, check them<span>${maybe.length}</span></h3>${maybe.map(a=>row(a,false)).join('')}`:'');
+    const fresh=A.filter(a=>have.has(a.id)&&!done.has(a.id)),out=a=>!have.has(a.id)&&!done.has(a.id),maybe=A.filter(a=>got.get(a.id)===''&&out(a));
+    // the game lists every achievement that is not hidden: in the categories the video covers, the ones we did not see were missed
+    const open=A.filter(a=>!a.h),full=CATS.filter(c=>{const l=open.filter(a=>a.c===c);return l.filter(a=>got.has(a.id)||have.has(a.id)).length>l.length*.6});
+    // a level does not show in the game until the one before is done
+    const lost=open.filter(a=>full.includes(a.c)&&!got.has(a.id)&&out(a)&&!(a.k&&chains[a.k].some(b=>b.v===a.v-1&&!have.has(b.id)&&!done.has(b.id))));
+    $('#vSum').textContent=`We found ${have.size} unlocked achievements. ${fresh.length===have.size?'':fresh.length?`${fresh.length} of them were not ticked yet. `:'You had already ticked all of them. '}${fresh.length?'Untick any that is wrong. ':''}${maybe.length+lost.length?`${fmt(maybe.length+lost.length)} could not be read: they are at the end, tick the ones you have.`:''}`;
+    $('#vList').innerHTML=(fresh.length?`<h3>To tick<span>${fresh.length}</span></h3>${fresh.map(a=>row(a,true)).join('')}`:'')+(maybe.length?`<h3>Not sure, check them<span>${maybe.length}</span></h3>${maybe.map(a=>row(a,false)).join('')}`:'')+(lost.length?`<h3>Not read in the video<span>${lost.length}</span></h3>${lost.map(a=>row(a,false)).join('')}`:'');
     count();step(3)}
   catch(e){if(me.signal.aborted)return;$('#vErr').textContent=WHY[e.message]||WHY.video;step(4)}
   finally{if(halt===me)halt=null;awake?.release().catch(()=>{});awake=null}}

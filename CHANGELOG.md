@@ -3,6 +3,15 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.1.1] - 2027-01-01
+
+### Added
+- While a video is read, the bar always moves, says what it is doing and how long is left.
+- Achievements the video reader could not read are listed by name at the end, so nobody has to hunt for them.
+
+### Fixed
+- The video reader missed a few unlocked achievements: a crown taken for the GO button, very short descriptions and runs of almost equal names.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added

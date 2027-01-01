@@ -78,7 +78,7 @@
 <div id="v1"><ol><li>In the game, in English, open Achievements and stay on <b>All</b>.</li><li>Start recording your phone’s screen and scroll slowly from top to bottom.</li><li>Choose the video here. On a computer you can also drop it.</li></ol>
 <label class="drop" id="drop"><input type="file" id="vFile" accept="video/*"><b>Choose the video</b><span>or drop it here</span></label>
 <p>The video never leaves your device. This page reads it here and keeps nothing. The first time it downloads a text reader of about 5 MB.</p></div>
-<div id="v2" hidden><p id="vSay" role="status"></p><div class="vbar"><i id="vBar"></i></div><p>It takes a few minutes, longer on a phone. Keep this page open and on screen.</p><div class="acts"><button id="vStop">Stop</button></div></div>
+<div id="v2" hidden><p id="vSay" role="status"></p><div class="vbar" id="vBox" role="progressbar" aria-label="Reading the video" aria-valuemin="0" aria-valuemax="100"><i id="vBar"></i></div><p class="vnow"><span id="vFound"></span><span id="vLeft"></span></p><p>It can take a few minutes, longer on a phone. Keep this page open and on screen.</p><div class="acts"><button id="vStop">Stop</button></div></div>
 <div id="v3" hidden><p id="vSum"></p><div id="vList"></div><div class="acts vgo"><button id="vTick"></button></div></div>
 <div id="v4" hidden><p id="vErr" role="alert"></p><div class="acts"><button id="vRetry">Try another video</button></div></div>
 </div></dialog>
