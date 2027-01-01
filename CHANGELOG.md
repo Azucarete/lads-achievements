@@ -3,6 +3,15 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.2.2] - 2027-01-01
+
+### Changed
+- The steps to keep it as an app open in their own window, and a phone sees its own steps first.
+
+### Fixed
+- After an update, a browser could show the new page with the old design.
+- The video reader could take one level of a series for another, such as Building Blocks III for IV.
+
 ## [1.2.1] - 2027-01-01
 
 ### Fixed

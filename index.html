@@ -42,16 +42,8 @@
   <div class="w part"><h2>How it works</h2><div class="three">
     <div><div class="box"><div class="grid" id="demo"></div></div><h3>Tick what you have</h3><p>Tap the star or the name. Ticking level III also ticks I and II. Try this one, it does not count.</p><button class="link" data-video>Have many already? Fill it from a video</button></div>
     <div><div class="box"><div class="grid" id="demoH"></div></div><h3>Hidden ones stay covered</h3><p>You see the name and the prize. How to get it, only if you ask.</p></div>
-    <div><div class="box"><div class="grid" id="demoP"></div></div><h3>Take it with you</h3><p>No account needed. Your progress stays on this device. Your phone and your computer do not share it: use your link to move it.</p></div>
+    <div><div class="box"><div class="grid" id="demoP"></div></div><h3>Take it with you</h3><p>No account needed. Your progress stays on this device. Your phone and your computer do not share it: use your link to move it.</p><button class="link" id="app">Keep it as an app on your phone</button></div>
   </div></div>
-<section class="w apps" id="apps"><h2>Keep it as an app</h2>
-  <p>Its own icon, full screen, and it works without a connection. Free, and not from any store.</p><button class="go" id="install" hidden>Install it now</button>
-  <div class="ways">
-    <div><h3>Android</h3><ol><li>Open this page in Chrome.</li><li>Tap the three dots, top right.</li><li>Choose “Add to Home screen” and then “Install”.</li></ol></div>
-    <div><h3>iPhone and iPad</h3><ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose “Add to Home Screen” and then “Add”.</li></ol><p>The app may start with an empty list. Before, in Safari, use “Save backup” in “Move my progress”. After, in the app, “Load a backup”.</p></div>
-    <div><h3>Computer</h3><ol><li>Open this page in Chrome or Edge.</li><li>Use the install icon in the address bar.</li></ol></div>
-  </div>
-</section>
 </div>
 <footer>
   <div class="w cols">
@@ -60,6 +52,15 @@
       <p>Unofficial fan project by <a href="https://x.com/hallyucinando">@hallyucinando</a>. Not affiliated with Papergames or Infold Games, who own the game, its name, its logo and its artwork.</p><a class="news" href="legal/index.html">Legal and privacy</a></div>
   </div>
 </footer>
+<dialog id="wApp" class="apps" aria-labelledby="hApp"><div class="dh"><h2 id="hApp">Keep it as an app</h2><button data-x>Close</button></div><div class="db">
+  <div class="aphead"><img src="app/icon-192.png" alt="" width="56" height="56"><p>Its own icon, full screen, and it works without a connection. Free, and it updates itself.</p><button class="go" id="install" hidden>Install it now</button></div>
+  <div class="ways">
+    <div data-os="ios"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500h10a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 20V4A1.500 1.500 0 0 1 7 2.500zM10 5h4"/></svg>iPhone and iPad</h3><ol><li>Open this page in <b>Safari</b></li><li>Tap <b>Share</b></li><li>Choose <b>Add to Home Screen</b></li></ol></div>
+    <div data-os="android"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500h10a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 20V4A1.500 1.500 0 0 1 7 2.500zM11 18.800h2"/></svg>Android</h3><ol><li>Open this page in <b>Chrome</b></li><li>Tap the <b>three dots</b></li><li>Choose <b>Add to Home screen</b></li></ol></div>
+    <div data-os="pc"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4.500h17v11.500h-17zM9 20h6M12 16v4"/></svg>Computer</h3><ol><li>Open this page in <b>Chrome</b> or <b>Edge</b></li><li>Use the <b>install icon</b> in the address bar</li></ol></div>
+  </div>
+  <p class="apnote"><b>On an iPhone the app starts empty.</b> To bring your list, save a backup in Safari, from “Move my progress”, and load it in the app.</p>
+</div></dialog>
 <dialog id="wNews" aria-labelledby="hNews"><div class="dh"><h2 id="hNews">What’s new</h2><button data-x>Close</button></div><div class="db"><p>Dates show when each one reached the Chinese wiki. It may have arrived in your game on another day, or still be on its way.</p><div id="nl"></div></div></dialog>
 <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>

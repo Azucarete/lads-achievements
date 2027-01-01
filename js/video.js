@@ -16,15 +16,19 @@ function near(a,b){if(!a||!b)return 0;let p=Array.from({length:b.length+1},(_,i)
 // "Ill", "1l" and "II" are easy to mix up: split the level from the name
 const level=s=>{const m=s.match(/^(.*\S) ([il1|vxy]{1,5})$/);return m?[m[1],m[2].replace(/[l1|]/g,'i').replace(/y/g,'v')]:[s,'']};
 const digits=s=>(s.replace(/(\d)[,.](?=\d{3})/g,'$1').match(/\d+/g)||[]);
+// numbers that tell one level from another: "Collect 120 stars" is III, "Collect 180 stars" is IV
 const KNOWN=LIST.flatMap(a=>[...new Set([a.n,a.alt].filter(Boolean))].map(n=>{const f=flat(n),t=flat(a.t),[base,lv]=level(f);return {a,base,lv,g:grams(base),t,num:digits(a.t)}}));
+for(const k of KNOWN)k.kin=!!k.lv&&k.num.length>0&&KNOWN.some(o=>o.a!==k.a&&o.base===k.base&&o.lv&&o.num.join()!==k.num.join());
+const has=(k,num)=>k.num.every(x=>num.some(y=>+y===+x));
 function who(title,rest){
   const tries=[flat(title.replace(/\|/g,'l'))];const cut=tries[0].replace(/^[a-z0-9]{1,2} /,'');if(cut!==tries[0]&&cut.length>2)tries.push(cut);
   const told=flat(rest),num=digits(rest);let best=null,second=0;
   for(const f of tries){const [base,lv]=level(f),g=grams(base);if(base.length<3)continue;
-    for(const k of KNOWN){if(dice(g,k.g,base.length,k.base.length)<.45)continue;
+    for(const k of KNOWN){if(k.kin&&!has(k,num))continue; // the level alone is easy to misread: its number must be there too
+      if(dice(g,k.g,base.length,k.base.length)<.45)continue;
       const n=near(base,k.base);if(n<.62)continue;
       const d=told?near(told.slice(0,k.t.length+6),k.t):0;
-      let s=n*.5+d*.5;if(lv!==k.lv)s-=lv&&k.lv?.14:.07;if(k.num.length&&num.length)s+=k.num.every(x=>num.includes(x))?.05:-.12;
+      let s=n*.5+d*.5;if(lv!==k.lv)s-=lv&&k.lv?.14:.07;if(k.num.length&&num.length)s+=has(k,num)?.05:-.12;
       if(!best||s>best.s){if(best&&best.a!==k.a)second=Math.max(second,best.s);best={a:k.a,s,n,d}}else if(k.a!==best.a)second=Math.max(second,s)}}
   if(!best)return null;
   const alone=best.n>.9&&best.d>.35&&!KNOWN.some(k=>k.a!==best.a&&k.base===flat(best.a.n));
@@ -119,7 +123,7 @@ window.readVideo=async(file,{progress=()=>{},signal}={})=>{
       progress({step:'read',part:Math.min(.99,t/long),found:[...seen.values()].filter(o=>o.done>o.todo).length})}
     await Promise.all(busy);stop();
     if(!seen.size)throw Error('screen');
-    return new Map([...seen].map(([id,o])=>[id,o.done>o.todo?'done':o.todo&&!o.done?'todo':'']))
+    return new Map([...seen].map(([id,o])=>[id,o.done>o.todo*3?'done':o.todo&&!o.done?'todo':'']))
   }finally{over=true;
     // let each reader finish its piece: closing one halfway leaves an error behind
     Promise.allSettled([...busy]).then(()=>setTimeout(()=>crew.forEach(w=>w.terminate()),300));

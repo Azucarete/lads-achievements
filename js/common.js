@@ -144,10 +144,12 @@ const copyLink=async()=>{if(!done.size)return toast('Tick something first');cons
 document.addEventListener('click',e=>{const t=e.target.closest('[data-link],[data-save],[data-load]');if(!t)return;
   t.closest('dialog')?.close();
   if('link' in t.dataset)copyLink();else if('load' in t.dataset)$('#file').click();else backup()});
-if(!document.querySelector('[src$="home.js"],[src$="list.js"]'))arrive();
+if(!document.querySelector('[src*="js/home.js"],[src*="js/list.js"]'))arrive();
 
 // works without a connection, and as an app. A new version loads by itself if nothing would be lost
 if('serviceWorker' in navigator&&!DISK){
   const had=!!navigator.serviceWorker.controller;let once=false;
-  navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).catch(()=>{});
+  navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(r=>
+    // an app that stays open in the background also looks for a new version when you come back to it
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!once&&scrollY<80&&!document.querySelector('dialog[open]')&&!$('#q')?.value){once=true;location.reload()}})}

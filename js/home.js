@@ -26,8 +26,11 @@ drawHome();arrive();
 }
 
 // install as an app: a button where the browser allows it, and the steps are always in view
-{let offer=null;const b=$('#install');
-$('#apps').hidden=matchMedia('(display-mode:standalone)').matches||!!navigator.standalone;
+{let offer=null;const b=$('#install'),ua=navigator.userAgent;
+// on a phone, its own steps first
+$(`[data-os=${/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1?'ios':/Android/.test(ua)?'android':'pc'}]`).classList.add('yours');
+$('#app').onclick=()=>$('#wApp').showModal();
+$('#app').hidden=matchMedia('(display-mode:standalone)').matches||!!navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;b.hidden=false});
-addEventListener('appinstalled',()=>{$('#apps').hidden=true});
+addEventListener('appinstalled',()=>{$('#app').hidden=true;$('#wApp').close()});
 b.onclick=()=>{offer?.prompt();offer=null;b.hidden=true}}
