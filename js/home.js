@@ -15,6 +15,7 @@ function drawHome(){
     .map(([t,l,x])=>`<button ${x}>${icon(t)}<b>${t}</b><small>${sum(l)}</small>${n?`<i style="--p:${100*got(l)/l.length}%"></i>`:''}</button>`).join('')}
 $('#demo').innerHTML=sample(13);$('#demoH').innerHTML=sample(400);
 $('#home').addEventListener('click',e=>{
+  if(e.target.closest('[data-video]'))return enter('video',1);
   const d=e.target.closest('#five button,#doors button');
   if(d){const {who,cat}=d.dataset;return who?enter('who',who):cat?enter('kind',cat):enter('only','hidden')}
   const c=e.target.closest('.a');if(!c||!c.dataset.id)return;

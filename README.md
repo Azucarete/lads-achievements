@@ -31,6 +31,7 @@
 - **The whole list:** 512 achievements in six categories, 74 of them hidden, each with its diamonds, titles, frames and other rewards.
 - **No spoilers by default:** how to get a hidden one only shows if you ask.
 - **Your checklist:** tick what you have. Ticking level III also ticks I and II, and it can be undone.
+- **Fill it from a video:** record the Achievements screen in the game and the page reads it and ticks what you have. The video is read on your device and never uploaded.
 - **Find anything:** search, and filter by category, by love interest or by what you are missing.
 - **Take it with you:** a link or a backup file moves your progress to another browser or device.
 - **What's new:** the latest achievements by date, and how many arrived since your last visit.
@@ -38,8 +39,8 @@
 
 ## How it works
 
-- A **static site**: HTML, CSS and JavaScript, with no dependencies and no build step, hosted on GitHub Pages.
-- Progress is stored **only in your browser**. No accounts, no cookies, no analytics, and nothing is loaded from other companies. See [Legal and privacy](https://azucarete.github.io/lads-achievements/legal/).
+- A **static site**: HTML, CSS and JavaScript, with no build step, hosted on GitHub Pages. The only library is [Tesseract.js](https://github.com/naptha/tesseract.js), served from this site and loaded only to read a video.
+- Progress is stored **only in your browser**. No accounts, no cookies, no analytics, and nothing is loaded from other companies, which a Content Security Policy enforces. See [Legal and privacy](https://azucarete.github.io/lads-achievements/legal/).
 
 ## Where the data comes from
 
@@ -64,7 +65,8 @@ achievements/         The list
 legal/                Legal and privacy
 404.html              Page not found
 js/achievements.js    The data, one achievement per line (its fields are explained at the top)
-js/                   start.js and common.js (every page), home.js, list.js
+js/                   start.js and common.js (every page), home.js, list.js, video.js (reads the video)
+reader/               Tesseract.js 7 and its English data
 css/site.css          The design
 icons/ art/ font/     Reward icons, artwork and typeface
 assets/               Screenshots for this README
@@ -81,6 +83,6 @@ Then open <http://localhost:8737>. Every change to `main` is published on its ow
 
 ## Licence
 
-The **code** is [MIT](LICENSE). The game's name, logo, characters, artwork, icons and texts belong to Papergames, Infold Games and their licensors, and this repository gives no permission to reuse them. The achievement list keeps the licences of its sources, and the font is under the [SIL Open Font License](font/OFL.txt).
+The **code** is [MIT](LICENSE). The game's name, logo, characters, artwork, icons and texts belong to Papergames, Infold Games and their licensors, and this repository gives no permission to reuse them. The achievement list keeps the licences of its sources, the font is under the [SIL Open Font License](font/OFL.txt) and the text reader under the [Apache License 2.0](reader/LICENSE).
 
 If you own something here and want it credited differently or removed, write to [@hallyucinando](https://x.com/hallyucinando) and it will be done.

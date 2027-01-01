@@ -83,6 +83,47 @@ function askDia(id){asking=id;const a=byId.get(id);$('#pDia').textContent=`The w
 $('#fDia').onsubmit=e=>{e.preventDefault();sendTo(diaMsg());$('#wDia').close()};
 $('#cDia').onclick=async()=>{if(!$('#fDia').reportValidity())return;const m=diaMsg();$('#wDia').close();try{await navigator.clipboard.writeText(m);toast('Message copied')}catch{toast('Could not copy it. Use Send it on X instead')}};
 
+// fill the list from a video of the game: js/video.js does the reading, here are only the steps
+$('#move').onclick=()=>{$('#wMove').showModal();$('#wMove').scrollTop=0};
+{
+let halt=null,awake=null;
+const WHY={video:'This browser cannot open that video. Try recording it again, or use another browser.',reader:'The text reader could not load. Check your connection and try again.',
+  screen:'We could not find your achievements in that video. Record the Achievements screen in English, with the tabs on the left in view, and scroll slowly.'};
+const step=n=>{for(const i of [1,2,3,4])$('#v'+i).hidden=i!==n;$('#wVid').scrollTop=0};
+const script=()=>window.readVideo?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=ROOT+'js/video.js';s.onload=ok;s.onerror=()=>no(Error('reader'));document.head.append(s)});
+const row=(a,on)=>`<label class="vr"><input type="checkbox" value="${a.id}"${on?' checked':''}><span>${esc(nm(a))}<small>${esc(a.t)}</small></span></label>`;
+const count=()=>{const n=$('#vList').querySelectorAll(':checked').length;$('#vTick').textContent=n?`Tick ${n} achievement${n>1?'s':''}`:'Close'};
+async function start(file){
+  if(!file||halt)return;
+  if(DISK){$('#vErr').textContent='This only works on the published site, not on a copy opened from disk.';return step(4)}
+  const me=halt=new AbortController();step(2);$('#vBar').style.width='0';$('#vSay').textContent='Getting ready';
+  try{awake=await navigator.wakeLock?.request('screen')}catch{}
+  try{
+    await script();
+    const got=await readVideo(file,{signal:me.signal,progress:p=>{if(p.step!=='read')return;$('#vBar').style.width=100*p.part+'%';$('#vSay').textContent=`Reading, ${Math.round(100*p.part)}%. ${p.found} unlocked so far`}});
+    if(me.signal.aborted)return;
+    const have=new Set([...got].filter(x=>x[1]==='done').map(x=>x[0]));
+    // a later level means the earlier ones are unlocked too
+    for(const id of [...have]){const a=byId.get(id);if(a.k)chains[a.k].forEach(b=>b.v<a.v&&have.add(b.id))}
+    const fresh=A.filter(a=>have.has(a.id)&&!done.has(a.id)),maybe=A.filter(a=>got.get(a.id)===''&&!have.has(a.id)&&!done.has(a.id));
+    $('#vSum').textContent=`We found ${have.size} unlocked achievements. ${fresh.length===have.size?'':fresh.length?`${fresh.length} of them were not ticked yet. `:'You had already ticked all of them. '}${fresh.length?'Untick any that is wrong. A few may be missing, so have a look at your list afterwards.':''}`;
+    $('#vList').innerHTML=(fresh.length?`<h3>To tick<span>${fresh.length}</span></h3>${fresh.map(a=>row(a,true)).join('')}`:'')+(maybe.length?`<h3>Not sure, check them<span>${maybe.length}</span></h3>${maybe.map(a=>row(a,false)).join('')}`:'');
+    count();step(3)}
+  catch(e){if(me.signal.aborted)return;$('#vErr').textContent=WHY[e.message]||WHY.video;step(4)}
+  finally{if(halt===me)halt=null;awake?.release().catch(()=>{});awake=null}}
+const stop=()=>{halt?.abort();halt=null};
+$('#vid').onclick=()=>{step(1);$('#wVid').showModal()};
+$('#vFile').onchange=e=>{const f=e.target.files[0];start(f);e.target.value=''};
+$('#vStop').onclick=()=>{stop();step(1)};$('#vRetry').onclick=()=>step(1);$('#wVid').addEventListener('close',stop);
+$('#vList').onchange=count;
+$('#vTick').onclick=()=>{const ids=[...$('#vList').querySelectorAll(':checked')].map(i=>+i.value),prev=snap();$('#wVid').close();if(!ids.length)return;
+  ids.forEach(i=>done.add(i));save();list();toast(`${ids.length} ticked, saved only on this device`,()=>restore(prev))};
+// dropping a file, on a computer
+const over=on=>$('#drop').classList.toggle('over',on);
+$('#wVid').addEventListener('dragover',e=>{e.preventDefault();over(true)});$('#wVid').addEventListener('dragleave',()=>over(false));
+$('#wVid').addEventListener('drop',e=>{e.preventDefault();over(false);if(!$('#v1').hidden)start(e.dataTransfer.files[0])});
+}
+
 // what the start page or a link asked for: ?who=Sylus, ?kind=Home, ?only=hidden or ?show=398
 const ask4=new URLSearchParams(location.search);
 if([...ask4].length){
@@ -92,4 +133,5 @@ if([...ask4].length){
 refresh=list;show=go;
 list();arrive();
 if(byId.has(+ask4.get('show')))go(+ask4.get('show'));
+if(ask4.has('video'))$('#vid').click();
 }

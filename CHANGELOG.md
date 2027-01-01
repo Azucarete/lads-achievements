@@ -3,6 +3,16 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.1.0] - 2027-01-01
+
+### Added
+- Fill the list from a screen recording of the game, on a phone or a computer. The video is read in the browser and never uploaded.
+- Clear notice that progress stays on each device, and a window with the ways to move it.
+
+### Security
+- Content Security Policy on every page: only this site's own files can run or load.
+- Backup files over 1 MB are rejected, and the publishing actions are pinned to exact versions.
+
 ## [1.0.0] - 2027-01-01
 
 First public version.

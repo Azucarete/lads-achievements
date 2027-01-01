@@ -87,9 +87,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')shut(true)});
 // backup
 const backup=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,done:[...done],names})],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='deepspace-achievements-backup.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.done))throw 0;const prev=snap();done=clean(d.done);for(const[k,v]of Object.entries(d.names||{}))if(byId.get(+k)?.u&&typeof v==='string')names[k]=v.slice(0,80);A.forEach(index);save();refresh();toast(`Backup loaded, ${done.size} unlocked`,()=>restore(prev))}
+  try{if(f.size>1e6)throw 0;const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.done))throw 0;const prev=snap();done=clean(d.done);for(const[k,v]of Object.entries(d.names||{}))if(byId.get(+k)?.u&&typeof v==='string')names[k]=v.slice(0,80);A.forEach(index);save();refresh();toast(`Backup loaded, ${done.size} unlocked`,()=>restore(prev))}
   catch{toast('That file is not a backup from this page')}};
-if($('#wipe'))$('#wipe').onclick=()=>{if(!done.size)return toast('There is nothing to clear yet');const prev=snap();done=new Set();save();refresh();toast('Progress cleared',()=>restore(prev))};
+if($('#wipe'))$('#wipe').onclick=()=>{$('#wMove').close();if(!done.size)return toast('There is nothing to clear yet');const prev=snap();done=new Set();save();refresh();toast('Progress cleared',()=>restore(prev))};
 
 // light, dark or whatever the device uses. On a phone only the current one shows, and a tap moves to the next
 const themed=()=>document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-checked',b.dataset.t===(document.documentElement.dataset.theme||'')));
@@ -132,7 +132,8 @@ const sync=()=>{paint();themed();try{const d=JSON.parse(localStorage.getItem(KEY
 addEventListener('pageshow',e=>{if(e.persisted)sync()});
 // same site open in another tab
 addEventListener('storage',e=>{if(e.key===KEY||e.key==='lads-theme')sync()});
-const copyLink=async()=>{if(!done.size)return toast('Tick something first');const u=new URL(at('achievements/'),location.href).href.split('#')[0]+'#p='+pack();try{await navigator.clipboard.writeText(u);toast('Link copied. Open it in the other browser')}catch{prompt('Copy your link',u)}};
+const copyLink=async()=>{if(!done.size)return toast('Tick something first');const u=new URL(at('achievements/'),location.href).href.split('#')[0]+'#p='+pack();try{await navigator.clipboard.writeText(u);toast('Link copied. Open it on the other device')}catch{prompt('Copy your link',u)}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-link],[data-save],[data-load]');if(!t)return;
+  t.closest('dialog')?.close();
   if('link' in t.dataset)copyLink();else if('load' in t.dataset)$('#file').click();else backup()});
 if(!document.querySelector('[src$="home.js"],[src$="list.js"]'))arrive();

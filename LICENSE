@@ -29,4 +29,5 @@ Note: this licence covers only the code of this repository. It does NOT cover:
 - The achievement list (js/achievements.js), adapted from the Love and
   Deepspace Wiki (CC BY-SA 4.0) and the Chinese BWIKI (CC BY-NC-SA 4.0,
   non-commercial). Each part keeps the licence of its source.
+- Tesseract.js and its data (reader/), under the Apache License 2.0.
 - The Hanken Grotesk font (font/), under the SIL Open Font License 1.1.

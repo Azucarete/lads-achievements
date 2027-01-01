@@ -2,6 +2,8 @@
 <html lang="en" data-root="../">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src blob:; worker-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All achievements, Deepspace Achievement Atlas</title>
 <meta name="description" content="Search and tick off every known Love and Deepspace achievement, with what each one gives and how to get the hidden ones.">
@@ -55,6 +57,10 @@
 </div>
 
 <main class="w">
+  <div class="aids">
+    <div><p><b>Have many already?</b>Record your list in the game and let this page tick them.</p><button id="vid">Fill it from a video</button></div>
+    <div><p><b>Saved only on this device</b>Your phone and your computer do not share it.</p><button id="move">Move my progress</button></div>
+  </div>
   <div class="state"><span id="count" aria-live="polite"></span><button class="link" id="allHid">How to get every hidden one</button></div>
   <div id="list"></div>
 </main>
@@ -62,14 +68,26 @@
 
 <footer>
   <div class="w cols">
-    <div><h2>Your progress</h2><p>It is saved only in this browser. To move it to another browser or device, open your link there or load a backup.</p>
-      <div class="tools"><button data-link>Copy my link</button><button data-save>Save backup</button><button data-load>Load a backup</button><button id="wipe">Start over</button></div></div>
     <div><h2>About the names</h2><p>Most names are the official English ones. A few are only documented in Chinese, so their name and wording, and some of their reward names, are our own translation. They may read differently in your game or not have arrived yet. If you have one, tap “Know the real name?” on it and tell us.</p><p>Every achievement also gives Achievement Points, the blue stars. In the game, every 10 get you 100 diamonds, 1 Empyrean Wish and 20,000 Gold.</p><p>Where two wikis list different diamonds, we show both. If you have one of those, tell us which is right.</p></div>
     <div><h2>Sources</h2><p>Based on the <a href="https://lads.wiki/wiki/Achievements">Love and Deepspace Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and <a href="https://wiki.biligame.com/lysk/%E6%88%90%E5%B0%B1">恋与深空WIKI</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), merged, translated and edited. Reward pictures come from both. One tip comes from the <a href="https://loveanddeepspace.wiki.gg/wiki/Achievements">wiki.gg</a> community. Checked on January 1, 2027.</p>
       <p>Unofficial fan project by <a href="https://x.com/hallyucinando">@hallyucinando</a>. Not affiliated with Papergames or Infold Games, who own the game, its name, its logo and its artwork.</p><a class="news" href="../legal/index.html">Legal and privacy</a></div>
   </div>
 </footer>
 <dialog id="wNews" aria-labelledby="hNews"><div class="dh"><h2 id="hNews">What’s new</h2><button data-x>Close</button></div><div class="db"><p>Dates show when each one reached the Chinese wiki. It may have arrived in your game on another day, or still be on its way.</p><div id="nl"></div></div></dialog>
+<dialog id="wVid" aria-labelledby="hVid"><div class="dh"><h2 id="hVid">Fill it from a video</h2><button data-x>Close</button></div><div class="db">
+<div id="v1"><ol><li>In the game, in English, open Achievements and stay on <b>All</b>.</li><li>Start recording your phone’s screen and scroll slowly from top to bottom.</li><li>Choose the video here. On a computer you can also drop it.</li></ol>
+<label class="drop" id="drop"><input type="file" id="vFile" accept="video/*"><b>Choose the video</b><span>or drop it here</span></label>
+<p>The video never leaves your device. This page reads it here and keeps nothing. The first time it downloads a text reader of about 6 MB.</p></div>
+<div id="v2" hidden><p id="vSay" role="status"></p><div class="vbar"><i id="vBar"></i></div><p>It takes a few minutes, longer on a phone. Keep this page open and on screen.</p><div class="acts"><button id="vStop">Stop</button></div></div>
+<div id="v3" hidden><p id="vSum"></p><div id="vList"></div><div class="acts vgo"><button id="vTick"></button></div></div>
+<div id="v4" hidden><p id="vErr" role="alert"></p><div class="acts"><button id="vRetry">Try another video</button></div></div>
+</div></dialog>
+<dialog id="wMove" aria-labelledby="hMove"><div class="dh"><h2 id="hMove">Move my progress</h2><button data-x>Close</button></div><div class="db">
+<p>What you tick stays in this browser, on this device. Nothing is sent to us, so your phone and your computer each keep their own list. To take it from one to the other:</p>
+<h3>With a link</h3><p>Copy it here, send it to yourself and open it on the other device. It adds to what is already there.</p><div class="acts"><button data-link>Copy my link</button></div>
+<h3>With a file</h3><p>Save it here and load it on the other device. It replaces what is there. It is also a good copy to keep, because clearing your browser’s data erases your list.</p><div class="acts"><button data-save>Save backup</button><button data-load>Load a backup</button></div>
+<h3>Start again</h3><div class="acts"><button id="wipe">Start over</button></div>
+</div></dialog>
 <dialog id="wHid" aria-labelledby="hHid"><div class="dh"><h2 id="hHid">How to get every hidden one</h2><button data-x>Close</button></div><div class="db"><p>Spoilers ahead. Tap one to see what it gives.</p><div id="hl"></div></div></dialog>
 <dialog id="wDia" class="law" aria-labelledby="hDia"><div class="dh"><h2 id="hDia">How many diamonds did you get?</h2><button data-x>Close</button></div><form class="db" id="fDia"><p id="pDia"></p>
 <div class="pick" id="oDia"></div>
