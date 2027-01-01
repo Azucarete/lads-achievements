@@ -278,6 +278,11 @@ footer h2{font-size:17px;margin-bottom:6px}footer p{margin:0 0 10px}
 @media(max-width:1000px){.aids{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.aids{gap:8px;margin-top:16px}.aids>div{flex-direction:column;align-items:stretch;gap:10px}}
 
+/* order */
+.state{margin-top:14px}
+.ord{display:flex;align-items:center;gap:8px;color:var(--soft)}.ord select{color:var(--ink)}
+@media(max-width:560px){.ord{order:3;flex-basis:100%}.ord select{flex:1;width:auto}}
+
 /* keep it as an app */
 #wApp{width:min(860px,calc(100vw - 24px));max-width:none}
 .aphead{display:flex;align-items:center;gap:16px;margin-bottom:18px}

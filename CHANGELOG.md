@@ -3,6 +3,12 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.3.0] - 2027-01-01
+
+### Added
+- Order the list by the diamonds you still have to earn.
+- Every Monday the project compares itself with the Chinese wiki and opens an issue if there are new achievements.
+
 ## [1.2.2] - 2027-01-01
 
 ### Changed

@@ -5,13 +5,16 @@ const pass=(a,w,cat=true)=>(!cat||!F.cat||a.c===F.cat)&&(!F.who||a.w===F.who)&&(
 function list(){
   const w=words(), L=A.filter(a=>pass(a,w)), G=new Map();
   for(const a of L){const k=a.c+'|'+a.g;G.has(k)?G.get(k).push(a):G.set(k,[a])}
-  $('#list').innerHTML=[...G].map(([k,l])=>{const [c,g]=k.split('|');
+  // by diamonds: one single list, what is still to earn first. It is not shuffled while ticking
+  if(F.ord&&L.length){const by=[...L].sort((a,b)=>done.has(a.id)-done.has(b.id)||(b.d||0)-(a.d||0)||a.id-b.id);
+    $('#list').innerHTML=`<section><header><h2>Most diamonds to earn</h2></header><div class="grid">${by.map(card).join('')}</div></section>`}
+  else $('#list').innerHTML=[...G].map(([k,l])=>{const [c,g]=k.split('|');
     return `<section data-k="${esc(k)}"><header><h2>${icon(c)}${esc(g)}</h2><span></span></header><div class="grid">${l.map(card).join('')}</div></section>`}).join('')
     ||'<div class="none"><h2>Nothing matches</h2><button id="clear">Clear filters</button></div>';
   $('#count').textContent=F.st==='names'?`${fmt(L.length)} names to confirm. Know one from your game? Tell us`:L.length===A.length?`${fmt(A.length)} achievements`:`${fmt(L.length)} of ${fmt(A.length)} achievements`;
   for(const b of $('#st').children)b.setAttribute('aria-pressed',b.dataset.v===F.st);
   for(const b of $('#cats').children)b.setAttribute('aria-pressed',b.dataset.v===F.cat);
-  $('#who').value=F.who;
+  $('#who').value=F.who;$('#ord').value=F.ord||'';
   totals()}
 function totals(){
   const n=l=>l.filter(a=>done.has(a.id)).length, H=A.filter(a=>a.h);
@@ -55,6 +58,7 @@ let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.valu
 $('#st').onclick=e=>{const b=e.target.closest('button');if(b){F.st=b.dataset.v;save();list();top()}};
 $('#cats').innerHTML=['',...CATS].map(c=>`<button data-v="${c}">${icon(c)}<span>${c||'Everything'}</span><small></small><i></i></button>`).join('');
 $('#cats').onclick=e=>{const b=e.target.closest('button');if(b){F.cat=b.dataset.v;save();list();top()}};
+$('#ord').onchange=e=>{F.ord=e.target.value;save();list()};
 $('#who').onchange=e=>{F.who=e.target.value;save();list();top()};
 
 const need=()=>A.filter(a=>a.u&&!names[a.id]).length;
