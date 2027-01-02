@@ -80,10 +80,10 @@ let refresh=()=>{}, show=id=>location.href=at('achievements/','?show='+id);
 function restore(prev){done=new Set(prev);save();refresh()}
 // bubble with the answer of a hidden one: one at a time, closes with Esc, its button or a click elsewhere
 let tip=null;
-function shut(back){if(!tip)return;const b=tip.previousElementSibling;tip.remove();tip=null;b.setAttribute('aria-expanded','false');if(back)b.focus()}
+function shut(back){if(!tip)return;const b=tip.previousElementSibling;tip.closest('.grid')?.classList.remove('live');tip.remove();tip=null;b.setAttribute('aria-expanded','false');if(back)b.focus()}
 function bubble(b,a){
   const same=tip?.previousElementSibling===b;shut();if(same)return;
-  tip=document.createElement('div');tip.className='bub';tip.setAttribute('role','status');b.after(tip);tip.innerHTML=task(a);
+  tip=document.createElement('div');tip.className='bub';tip.setAttribute('role','status');b.after(tip);tip.innerHTML=task(a);b.closest('.grid')?.classList.add('live');
   b.setAttribute('aria-expanded','true');tip.scrollIntoView({block:'nearest'})}
 document.addEventListener('click',e=>{if(tip&&!e.target.closest('.hid'))shut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut(true)});
@@ -99,7 +99,7 @@ const backup=async()=>{
   const u=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'})),l=document.createElement('a');l.href=u;l.download=name+'.json';l.hidden=true;document.body.append(l);l.click();l.remove();
   setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Backup saved in your downloads')};
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{if(f.size>1e6)throw 0;const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.done))throw 0;const prev=snap();done=clean(d.done);for(const[k,v]of Object.entries(d.names||{}))if(byId.get(+k)?.u&&typeof v==='string')names[k]=v.slice(0,80);A.forEach(index);save();refresh();toast(`Backup loaded, ${done.size} unlocked`,()=>restore(prev))}
+  try{if(f.size>1e6)throw 0;const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.done))throw 0;const prev=snap(),called={...names};done=clean(d.done);for(const[k,v]of Object.entries(d.names||{}))if(byId.get(+k)?.u&&typeof v==='string')names[k]=v.slice(0,80);A.forEach(index);save();refresh();toast(`Backup loaded, ${done.size} unlocked`,()=>{for(const k in names)delete names[k];Object.assign(names,called);A.forEach(index);restore(prev)})}
   catch{toast('That file is not a backup from this page')}};
 if($('#wipe'))$('#wipe').onclick=()=>{$('#wMove').close();if(!done.size)return toast('There is nothing to clear yet');const prev=snap();done=new Set();save();refresh();toast('Progress cleared',()=>restore(prev))};
 
@@ -120,13 +120,14 @@ up.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:red
 
 // windows
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
-const since=S.last?A.filter(a=>a.added>S.last).length:0;
-$('#news span').textContent=since?`What’s new (${since})`:'What’s new';$('#news').title='What’s new';
+// how many arrived since the last visit: a number on wide screens, a dot on a phone
+const told=n=>{const t=n?`What’s new (${n})`:'What’s new';$('#news span').textContent=$('#news').title=t;$('#news').setAttribute('aria-label',t);$('#news').classList.toggle('some',!!n)};
+told(S.last?A.filter(a=>a.added>S.last).length:0);
 if(!S.last){S.last=newest;save()}
 $('#news').onclick=()=>{
   const G=new Map();for(const a of A.filter(a=>a.added).sort((x,y)=>y.added.localeCompare(x.added)))G.has(a.added)?G.get(a.added).push(a):G.set(a.added,[a]);
   $('#nl').innerHTML=[...G].map(([d,l])=>`<h3>${say(d,{month:'long',day:'numeric',year:'numeric'})}<span>${l.length}</span></h3><ul class="nl">${l.map(a=>`<li><button data-id="${a.id}"${a.w?` data-w="${a.w}"`:''}${done.has(a.id)?' class="on"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg><span>${esc(nm(a))}<small>${esc(a.c)}, ${esc(a.g)}${a.h?', hidden':''}</small></span></button></li>`).join('')}</ul>`).join('');
-  S.last=newest;save();$('#wNews').showModal();$('#wNews').scrollTop=0};
+  S.last=newest;save();told(0);$('#wNews').showModal();$('#wNews').scrollTop=0};
 $('#nl').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.id;$('#wNews').close();show(i)}};
 
 // link that carries the progress: one bit per id

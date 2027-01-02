@@ -3,6 +3,17 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.6.0] - 2027-01-02
+
+### Changed
+- Much smoother on phones: changing filters, opening windows and switching to dark no longer freeze the page.
+- Windows and messages appear softly.
+- On a phone, a dot on “What’s new” tells that there is something new, and the legal page has a button to the list.
+- The legal page has no gaps, and credits every source.
+
+### Fixed
+- Undoing a loaded backup also brings back the names you had changed.
+
 ## [1.5.1] - 2027-01-02
 
 ### Fixed

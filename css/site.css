@@ -217,7 +217,7 @@ dialog::backdrop{background:#17183a99}
 @media(max-width:1180px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.doors button:last-child{grid-column:span 2}}
 @media(max-width:960px){.three .box{min-height:0}.three{grid-template-columns:minmax(0,1fr)}.five .tag{padding-inline:12px;font-size:18px}}
 @media(max-width:760px){.w2{display:none}.top,.lead{flex-direction:column;align-items:stretch;min-height:0;padding-top:12px}.lead>div:last-child{flex:none}.sum{justify-content:space-between}.five{height:auto;aspect-ratio:390/300;max-height:440px}}
-@media(max-width:560px){#load2,.theme [aria-checked=false]{display:none}.theme button{width:40px;height:40px}.theme [aria-checked=true]{background:none;color:inherit}.nav{padding-top:8px}.logo{height:42px}.nav .w>div{gap:6px}#news span{display:none}#news{width:40px;padding:0;justify-content:center}.law-page .tabs [data-p=list]{display:none}#up{right:14px}#toast:not([hidden])~#up{bottom:96px}.five{margin-top:16px}.sky{padding-bottom:16px}.lead p{line-height:23px}.sum{gap:0}.sum dt{font-size:14px}.sum dd{font-size:18px}
+@media(max-width:560px){#load2,.theme [aria-checked=false]{display:none}.theme button{width:40px;height:40px}.theme [aria-checked=true]{background:none;color:inherit}.nav{padding-top:8px}.logo{height:42px}.nav .w>div{gap:6px}#news span{display:none}#news{width:40px;padding:0;justify-content:center}.law-page #news,.law-page .tabs [data-p=list] span{display:none}.law-page .tabs{gap:6px}.law-page .tabs [data-p=list]{width:40px;padding:0;justify-content:center}#up{right:14px}#toast:not([hidden])~#up{bottom:96px}.five{margin-top:16px}.sky{padding-bottom:16px}.lead p{line-height:23px}.sum{gap:0}.sum dt{font-size:14px}.sum dd{font-size:18px}
 .five button+button{border-left-width:1px}.five .tag{padding:7px 0 8px 5px;font-size:14px;letter-spacing:0}.five small{font-size:14px}
 .part{padding-top:44px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.doors button{padding:9px 12px 11px}}
 
@@ -303,8 +303,23 @@ footer h2{font-size:17px;margin-bottom:6px}footer p{margin:0 0 10px}
 
 /* speech bubble to tell us something is wrong */
 .flag{position:absolute;top:2px;right:2px;width:40px;height:40px;display:grid;place-items:center;color:var(--soft);border-radius:3px}.flag svg,.see svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
-.a:has(.flag) h3{padding-right:26px}.flag:hover{color:var(--on)}.flag:hover svg{transform:scale(1.15)}
-.see{display:flex;gap:8px;align-items:center;margin:8px 0 -8px;font-size:15px;color:var(--soft)}.seek .see{display:none}
+#list .a h3{padding-right:26px}.flag:hover{color:var(--on)}.flag:hover svg{transform:scale(1.15)}
+.see svg{margin-top:4px}.see{display:flex;gap:8px;align-items:flex-start;margin:8px 0 -8px;font-size:15px;color:var(--soft)}.seek .see{display:none}
 .why{display:grid;gap:0 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:0 0 14px}.db .why label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;margin:0;font-weight:400}.db .why label[hidden]{display:none}.db .why input{width:18px;height:18px;padding:0;accent-color:var(--on);margin:0;flex:none}
 .db #sRep{width:100%;height:46px;border-color:var(--soft);background:var(--bg)}
 .cols .ver{grid-column:1/-1;margin:0;font-size:14px;opacity:.75}
+
+/* blocks of cards off screen are skipped (js/list.js). The margin is so that outlines are not cut */
+#list .grid{padding:6px;margin:-6px}#list .grid+.grid{margin-top:-12px}
+#list .cv:not(.live){content-visibility:auto;contain-intrinsic-height:auto var(--h)}
+/* something new since the last visit */
+#news{position:relative}@media(max-width:560px){#news.some::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--champ);box-shadow:0 0 0 2px var(--sky)}}
+/* windows and messages come in softly. Only movement and opacity, which phones do without redrawing */
+@media(prefers-reduced-motion:no-preference){
+dialog[open]{animation:rise .22s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{animation:dim .22s ease-out}
+#toast:not([hidden]){animation:rise .2s cubic-bezier(.2,.7,.2,1)}
+}
+@keyframes rise{from{opacity:0;translate:0 12px}}@keyframes dim{from{opacity:0}}
+/* legal: two columns without gaps */
+@media(min-width:861px){.legal{display:block;columns:2;column-gap:64px}.legal>div{break-inside:avoid;margin-bottom:34px}}
+@media(max-width:560px){.law-page .tabs [data-p=list] .ic{display:block}}
