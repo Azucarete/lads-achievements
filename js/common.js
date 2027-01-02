@@ -131,7 +131,7 @@ $('#nl').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset
 
 // link that carries the progress: one bit per id
 const pack=()=>{const b=new Uint8Array(Math.ceil((Math.max(...byId.keys())+1)/8));done.forEach(i=>b[i>>3]|=1<<(i&7));return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-function unpack(t){const b=atob(t.replace(/-/g,'+').replace(/_/g,'/')),l=[];for(let i=0;i<b.length*8;i++)if(b.charCodeAt(i>>3)>>(i&7)&1)l.push(i);return clean(l)}
+function unpack(t){if(t.length>1000)throw 0;const b=atob(t.replace(/-/g,'+').replace(/_/g,'/')),l=[];for(let i=0;i<b.length*8;i++)if(b.charCodeAt(i>>3)>>(i&7)&1)l.push(i);return clean(l)}
 function arrive(){
   const h=location.hash;if(!h.startsWith('#p='))return;
   history.replaceState(null,'',location.pathname);

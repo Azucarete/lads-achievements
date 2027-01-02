@@ -3,6 +3,17 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.4.1] - 2027-01-02
+
+### Changed
+- The code, the design and our own texts are now all rights reserved instead of MIT. The achievement list keeps the licences of its sources.
+- Legal and privacy says what can be reused and who to ask about privacy.
+
+### Security
+- The site no longer works inside other people’s pages: it shows a link to the real one.
+- Links with an absurdly long progress are rejected.
+- Private channel to report security problems (SECURITY.md).
+
 ## [1.4.0] - 2027-01-02
 
 ### Added

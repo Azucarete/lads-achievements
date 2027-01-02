@@ -9,7 +9,7 @@
 [![Publish](https://github.com/Azucarete/lads-achievements/actions/workflows/pages.yml/badge.svg)](https://github.com/Azucarete/lads-achievements/actions/workflows/pages.yml)
 [![Web](https://img.shields.io/badge/web-azucarete.github.io%2Flads--achievements-575775?logo=githubpages&logoColor=white)](https://azucarete.github.io/lads-achievements/)
 [![Achievements](https://img.shields.io/badge/achievements-512-c99b69)](https://azucarete.github.io/lads-achievements/achievements/)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-1f8a4c)](LICENSE)
+[![Code: all rights reserved](https://img.shields.io/badge/code-all%20rights%20reserved-555)](LICENSE)
 [![Version](https://img.shields.io/github/v/release/Azucarete/lads-achievements?color=2a6fdb)](https://github.com/Azucarete/lads-achievements/releases)
 
 [**Open the site**](https://azucarete.github.io/lads-achievements/)
@@ -87,6 +87,6 @@ Then open <http://localhost:8737>. Every change to `main` is published on its ow
 
 ## Licence
 
-The **code** is [MIT](LICENSE). The game's name, logo, characters, artwork, icons and texts belong to Papergames, Infold Games and their licensors, and this repository gives no permission to reuse them. The achievement list keeps the licences of its sources, the font is under the [SIL Open Font License](font/OFL.txt) and the text reader under the [Apache License 2.0](reader/LICENSE).
+The **code, the design and our own texts** are [all rights reserved](LICENSE): you can read them and use the site for free, but not copy or republish them without permission. The game's name, logo, characters, artwork, icons and texts belong to Papergames, Infold Games and their licensors, and this repository gives no permission to reuse them. The achievement list keeps the licences of its sources, so you can reuse it under their terms, the font is under the [SIL Open Font License](font/OFL.txt) and the text reader under the [Apache License 2.0](reader/LICENSE).
 
 If you own something here and want it credited differently or removed, write to [@hallyucinando](https://x.com/hallyucinando) and it will be done.

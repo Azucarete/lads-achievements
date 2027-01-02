@@ -11,3 +11,8 @@ if(location.hash.startsWith('#s=')){
 window.paint=()=>{try{const t=localStorage.getItem('lads-theme');if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}catch{}};
 paint();
 }
+// shown inside somebody else's page: only a link to the real one, so nobody can pass it off as theirs or trick a click
+if(window.top!==window.self){
+  document.documentElement.style.display='none';
+  addEventListener('DOMContentLoaded',()=>{const l=document.createElement('a');l.href=location.href.split(/[?#]/)[0];l.target='_top';l.textContent='Open Deepspace Achievement Atlas';l.style.cssText='display:block;padding:40px;font-size:20px';
+    document.body.replaceChildren(l);document.documentElement.style.display=''})}
