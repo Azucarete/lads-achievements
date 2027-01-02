@@ -72,7 +72,7 @@ const card=a=>{
 ${a.h?'<div class="hid"><button class="veil" aria-expanded="false"><i aria-hidden="true">?</i><span>Hidden. How do I get it?</span></button></div>':task(a)}</div>${prize(a)}<div>${extra(a)}${fresh(a)?`<div class="g">New in ${month(newest)}</div>`:''}${flag(a)}</div></article>`};
 // marking
 let undo=null,timer;
-function toast(msg,back){const t=$('#toast');t.firstElementChild.textContent=msg;t.lastElementChild.hidden=!back;undo=back;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,6000)}
+function toast(msg,back,label='Undo'){const t=$('#toast');t.firstElementChild.textContent=msg;t.lastElementChild.hidden=!back;t.lastElementChild.textContent=label;undo=back;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,label==='Undo'?6000:20000)}
 $('#toast button').onclick=()=>{undo?.();$('#toast').hidden=true};
 const snap=()=>[...done];
 // each page says how to draw itself again
@@ -150,13 +150,29 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-link],[dat
   if('link' in t.dataset)copyLink();else if('load' in t.dataset)$('#file').click();else backup()});
 if(!document.querySelector('[src*="js/home.js"],[src*="js/list.js"]'))arrive();
 
-// works without a connection, and as an app. A new version loads by itself if nothing would be lost
+// works without a connection, and as an app. It looks for a new version when opening, when coming back and every
+// hour. Once it is ready the page reloads: at once if nothing would be lost, and if not, with a tap or on coming back
+// It compares its own version with the one kept on the device, so it does not matter when the new one arrived
+const VER=document.querySelector('script[src*="common.js?v="]')?.src.split('v=')[1]||'';
 if('serviceWorker' in navigator&&!DISK){
-  const had=!!navigator.serviceWorker.controller;let once=false;
-  navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT||'./'}).then(r=>
-    // an app that stays open in the background also looks for a new version when you come back to it
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!once&&scrollY<80&&!document.querySelector('dialog[open]')&&!$('#q')?.value){once=true;location.reload()}})}
+  const sw=navigator.serviceWorker;let next='',told='',left=0;
+  const free=()=>!document.querySelector('dialog[open]')&&!$('#q')?.value,go=()=>location.reload();
+  // by itself only once for each version, so that it can never go round in circles
+  const auto=()=>{try{if(sessionStorage.getItem('lads-new')===next)return false;sessionStorage.setItem('lads-new',next)}catch{return false}go();return true};
+  const compare=back=>{if(!sw.controller||!VER)return;const c=new MessageChannel();
+    c.port1.onmessage=e=>{if(typeof e.data!=='string'||!e.data||e.data.startsWith(VER))return;next=e.data;
+      if(free()&&(back||scrollY<80)&&auto())return;
+      if(told!==next){told=next;toast('There is a new version',go,'Update')}};
+    sw.controller.postMessage('version',[c.port2])};
+  sw.addEventListener('controllerchange',()=>compare());compare();
+  sw.register(ROOT+'sw.js',{scope:ROOT||'./',updateViaCache:'none'}).then(r=>{
+    const look=()=>r.update().catch(()=>{});
+    look();setInterval(look,36e5);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)return left=Date.now();
+      // a short absence can be the file picker or the share menu
+      compare(Date.now()-left>2e4);look()})}).catch(()=>{})}
+// which version this is, at the bottom of the page
+if(VER){const p=document.createElement('p');p.className='ver';p.textContent='Version '+VER;$('footer .w')?.append(p)}
 
 // counts the visit with GoatCounter: the page without anything after ? or #, where the visitor came from and the
 // width of the screen. Nothing of the list is sent. Only on the published site, and not if the browser asks not to be tracked

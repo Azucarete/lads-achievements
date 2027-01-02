@@ -3,6 +3,15 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.5.1] - 2027-01-02
+
+### Fixed
+- The installed app could stay on an old version. It now compares its version with the newest one when opening, when coming back and every hour, and offers an “Update” button if you are in the middle of something.
+
+### Changed
+- Updates only download what has changed, and are checked before they are used.
+- The version is shown at the bottom of every page.
+
 ## [1.5.0] - 2027-01-02
 
 ### Added
