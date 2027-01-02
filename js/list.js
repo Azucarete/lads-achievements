@@ -1,17 +1,24 @@
 // the page with every achievement
 {
-const words=()=>F.q.toLowerCase().replace(/[’']/g,'').split(/\s+/).filter(Boolean);
+const words=()=>plain(F.q).split(' ').filter(Boolean);
 const pass=(a,w,cat=true)=>(!cat||!F.cat||a.c===F.cat)&&(!F.who||a.w===F.who)&&(F.st==='all'||(F.st==='hidden'?a.h:F.st==='names'?a.u&&!names[a.id]:F.st==='done'?done.has(a.id):!done.has(a.id)))&&w.every(x=>a.s.includes(x));
+const tally=n=>$('#count').innerHTML=F.st==='names'?`${fmt(n)} names to confirm. Know one from your game? Tell us`:n===A.length?`${fmt(n)} achievements`:`${fmt(n)} of ${fmt(A.length)}<span class="wide"> achievements</span>`;
 function list(){
   const w=words(), L=A.filter(a=>pass(a,w)), G=new Map();
+  // what the search finds but the filters hide
+  const more=w.length?A.filter(a=>w.every(x=>a.s.includes(x))).length-L.length:0;
   for(const a of L){const k=a.c+'|'+a.g;G.has(k)?G.get(k).push(a):G.set(k,[a])}
   // by diamonds: one single list, what is still to earn first. It is not shuffled while ticking
   if(F.ord&&L.length){const by=[...L].sort((a,b)=>done.has(a.id)-done.has(b.id)||(b.d||0)-(a.d||0)||a.id-b.id);
     $('#list').innerHTML=`<section><header><h2>Most diamonds to earn</h2></header><div class="grid">${by.map(card).join('')}</div></section>`}
   else $('#list').innerHTML=[...G].map(([k,l])=>{const [c,g]=k.split('|');
     return `<section data-k="${esc(k)}"><header><h2>${icon(c)}${esc(g)}</h2><span></span></header><div class="grid">${l.map(card).join('')}</div></section>`}).join('')
-    ||'<div class="none"><h2>Nothing matches</h2><button id="clear">Clear filters</button></div>';
-  $('#count').textContent=F.st==='names'?`${fmt(L.length)} names to confirm. Know one from your game? Tell us`:L.length===A.length?`${fmt(A.length)} achievements`:`${fmt(L.length)} of ${fmt(A.length)} achievements`;
+    ||(more?`<div class="none"><h2>Nothing with these filters</h2><p>But there ${more>1?`are ${more} matches`:'is 1 match'} outside them.</p><button id="wide">Show ${more>1?'them':'it'}</button></div>`
+      :'<div class="none"><h2>Nothing matches</h2><button id="clear">Clear filters</button></div>');
+  if(more&&L.length)$('#list').insertAdjacentHTML('afterbegin',`<p class="more">${more} more outside your filters. <button class="link" id="wide">Show ${more>1?'them':'it'}</button></p>`);
+  clearTimeout(st);tally(L.length);
+  // while searching, the boxes above the list step aside: on a phone they pushed the result off the screen
+  $('main').classList.toggle('seek',!!w.length);
   for(const b of $('#st').children)b.setAttribute('aria-pressed',b.dataset.v===F.st);
   for(const b of $('#cats').children)b.setAttribute('aria-pressed',b.dataset.v===F.cat);
   $('#who').value=F.who;$('#ord').value=F.ord||'';
@@ -24,6 +31,19 @@ function totals(){
   for(const b of $('#cats').children){const l=A.filter(a=>!b.dataset.v||a.c===b.dataset.v);b.querySelector('small').textContent=`${n(l)} of ${l.length}`;b.querySelector('i').style.setProperty('--p',100*n(l)/l.length+'%')}
   document.querySelectorAll('section[data-k]').forEach(s=>{const l=A.filter(a=>a.c+'|'+a.g===s.dataset.k),d=n(l);const h=s.querySelector('header span');h.textContent=`${d} of ${l.length}`;h.classList.toggle('full',d===l.length)});}
 const redraw=id=>{const e=document.getElementById('a'+id);if(e)e.outerHTML=card(byId.get(id))};
+
+// in "To do" and "Done", what no longer belongs leaves the list once its star has been seen.
+// Every tick starts the wait again, so nothing moves under the pointer of who ticks several in a row
+let st;
+function sweep(){
+  const w=words(),all=[...document.querySelectorAll('#list .a')],out=all.filter(e=>!pass(byId.get(+e.dataset.id),w));
+  if(!out.length)return;
+  if(out.length===all.length)return list();
+  const stay=all.filter(e=>!out.includes(e)),near=stay.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>-400&&r.top<innerHeight+800}),was=near.map(e=>e.getBoundingClientRect());
+  const lost=out.find(e=>e.contains(document.activeElement)),next=lost&&(all.slice(all.indexOf(lost)).find(e=>stay.includes(e))||stay.at(-1));
+  out.forEach(e=>{const s=e.closest('section');e.remove();if(!s.querySelector('.a'))s.remove()});
+  next?.querySelector('.ck').focus({preventScroll:true});tally(stay.length);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)near.forEach((e,i)=>{const r=e.getBoundingClientRect(),x=was[i].left-r.left,y=was[i].top-r.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'})})}
 
 // navigation
 function go(id){
@@ -41,9 +61,12 @@ function toggle(id){
   const me=document.getElementById('a'+id);if(me){me.classList.add('just');me.addEventListener('mouseleave',()=>me.classList.remove('just'),{once:true})}
   // earlier levels light up one after another
   if(on)ch.forEach((i,n)=>{const e=document.getElementById('a'+i);if(e){e.style.setProperty('--d',n*.11+'s');e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),1000+n*110)}});
+  const gone=F.st==='todo'||F.st==='done';if(gone){clearTimeout(st);st=setTimeout(sweep,900+ch.length*110)}
   if(ch.length>1)toast(on?`Unlocked ${a.n} and ${ch.length-1} before it`:`Removed ${a.n} and ${ch.length-1} after it`,()=>restore(prev));
+  else if(gone)toast(on?`Unlocked ${nm(a)}`:`Removed ${nm(a)}`,()=>restore(prev));
   document.querySelector(`#a${id} .ck`)?.focus({preventScroll:true})}
 $('#list').addEventListener('click',e=>{
+  if(e.target.id==='wide'){Object.assign(F,{st:'all',cat:'',who:''});save();list();return top()}
   if(e.target.id==='clear'){Object.assign(F,{q:'',st:'all',cat:'',who:''});$('#q').value='';save();return list()}
   const c=e.target.closest('.a');if(!c)return;const id=+c.dataset.id;
   if(e.target.closest('[data-name]'))askName(id);
@@ -53,8 +76,8 @@ $('#list').addEventListener('click',e=>{
   else if(e.target.closest('.veil'))bubble(e.target.closest('.veil'),byId.get(id))});
 
 // filters
-const top=()=>{const b=$('.bar');if(b.getBoundingClientRect().top<=0)scrollTo({top:$('main').offsetTop-b.offsetHeight,behavior:'instant'})};
-let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value;list();top()},120)};
+const top=seek=>{const b=$('.bar');if(seek||b.getBoundingClientRect().top<=0)scrollTo({top:$('main').offsetTop-b.offsetHeight,behavior:'instant'})};
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{F.q=e.target.value;list();top(words().length&&matchMedia('(max-width:560px)').matches)},120)};
 $('#st').onclick=e=>{const b=e.target.closest('button');if(b){F.st=b.dataset.v;save();list();top()}};
 $('#cats').innerHTML=['',...CATS].map(c=>`<button data-v="${c}">${icon(c)}<span>${c||'Everything'}</span><small></small><i></i></button>`).join('');
 $('#cats').onclick=e=>{const b=e.target.closest('button');if(b){F.cat=b.dataset.v;save();list();top()}};

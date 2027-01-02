@@ -41,7 +41,9 @@ const nm=a=>a.u&&typeof names[a.id]==='string'?names[a.id]:a.n;
 // tiers: unlocking III means I and II were unlocked too
 const R=['I','II','III','IV','V','VI','VII','VIII','IX','X'], chains={};
 for(const a of A){const m=a.n.match(/^(.*) ([IVX]+)$/);if(m&&R.includes(m[2])){a.k=a.c+m[1].toLowerCase();a.v=R.indexOf(m[2]);(chains[a.k]??=[]).push(a)}}
-const index=a=>a.s=[nm(a),a.n,a.alt,a.t,a.zh,a.g,...(a.r||[]).flat()].join(' ').toLowerCase().replace(/[’']/g,'');
+// what the search compares: no capitals, accents, quotes or other signs
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\p{M}’'‘`´]/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const index=a=>a.s=plain([nm(a),a.n,a.alt,a.t,a.zh,a.g,...(a.r||[]).flat()].join(' '));
 A.forEach(index);
 
 // dates: everything from the newest month counts as new

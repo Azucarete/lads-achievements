@@ -3,6 +3,14 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.3.3] - 2027-01-02
+
+### Fixed
+- In "To do" and "Done", what you tick or untick now leaves the list by itself, with a way to undo it.
+- If a search finds something that your filters hide, the page says so and shows it with one tap.
+- On a phone, the results of a search were pushed off the screen by the boxes above the list. Now they come first.
+- The search ignores quotes, accents and other signs: "His Name" with its quotes found nothing.
+
 ## [1.3.2] - 2027-01-02
 
 ### Changed
