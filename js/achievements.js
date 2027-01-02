@@ -4,6 +4,7 @@
 // r: other rewards (a list inside means [pack, ...contents]). w: love interest. tip: advice.
 // i: one icon per reward in r, in the same order (files in icons/; the part before the dash says what kind it is).
 // added: day it reached the Chinese wiki (feeds the "What's new" window; always add it to new ones).
+// cn: it may only work on the Chinese server (guides say so, not confirmed).
 // u: name and wording translated by us, not official (delete "u" and "zh" once checked in the game).
 window.ACHIEVEMENTS = [
 {"id": 1, "n": "Deepspace Encounter I", "t": "Log in for 10 days.", "c": "Progress", "g": "Logging in", "r": ["BGM: Love and Deepspace"], "i": ["music"]},
@@ -363,7 +364,7 @@ window.ACHIEVEMENTS = [
 {"id": 254, "n": "Ain't No Harm Touching", "t": "Pat him 10 times in Interaction Mode.", "c": "Spare Time", "g": "Moments with him", "d": 30},
 {"id": 255, "n": "Let Me Massage You", "t": "Hold anywhere 10 times in Interaction Mode.", "c": "Spare Time", "g": "Moments with him", "d": 30},
 {"id": 256, "n": "Let Me Heal You", "t": "Successfully blow on him once in Interaction Mode.", "c": "Spare Time", "g": "Moments with him", "d": 30},
-{"id": 290, "n": "His Name", "u": 1, "zh": "他的名字", "t": "Call his name 10 times while confiding in him.", "c": "Spare Time", "g": "Moments with him", "h": 1, "d": 30, "r": ["Title: By-Your-Ear"], "i": ["title"]},
+{"id": 290, "n": "His Name", "u": 1, "cn": 1, "zh": "他的名字", "t": "Say his name 10 times in Tete-a-Tete.", "c": "Spare Time", "g": "Moments with him", "h": 1, "d": 30, "r": ["Title: By-Your-Ear"], "i": ["title"]},
 {"id": 257, "n": "Casual Riding", "t": "Work out with Xavier for 60 days.", "c": "Spare Time", "g": "Quality Time", "d": 50, "r": ["Medal: Cycling Star"], "w": "Xavier", "i": ["keepsake-cycling-star"]},
 {"id": 258, "n": "Run, Run, Run!", "t": "Work out with Rafayel for 60 days.", "c": "Spare Time", "g": "Quality Time", "d": 50, "r": ["Medal: Joyful Run"], "w": "Rafayel", "i": ["keepsake-joyful-run"]},
 {"id": 259, "n": "Stamina Champion", "t": "Work out with Zayne for 60 days.", "c": "Spare Time", "g": "Quality Time", "d": 50, "r": ["Medal: Power of the Heart"], "w": "Zayne", "i": ["keepsake-power-of-the-heart"]},

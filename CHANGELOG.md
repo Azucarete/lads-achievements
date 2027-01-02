@@ -3,6 +3,11 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.3.2] - 2027-01-02
+
+### Changed
+- "His Name" now says that it may only work on the Chinese server, and how to get it is clearer.
+
 ## [1.3.1] - 2027-01-02
 
 ### Changed

@@ -59,7 +59,7 @@ const prize=a=>{
   const what=!R.length?'':P?`<button class="what" data-pack aria-expanded="false">${esc(name)}<small>${kind}</small></button>`:`<div class="what">${esc(name)}<small>${esc(kind)}</small></div>`;
   return `<div><div class="rw">${a.d?slot('diamond',a.d+(a.dz?'/'+a.dz:''),a.d+(a.dz?' or '+a.dz:'')+' diamonds'):''}${slot('medal','','Achievement Points')}${R.map(x=>slot(x.f,'',x.n)).join('')}${what}</div>${P?`<ul class="pk" hidden>${P.pack.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`};
 const ask=a=>a.u?`<button class="ask" data-name>${names[a.id]?'You named this one. <u>Change it</u>':'Our translation. <u>Know the real name? Tell us</u>'}</button>`:'';
-const extra=a=>(a.dz?`<button class="ask" data-dia>${a.d} or ${a.dz} diamonds? <u>Tell us which</u></button>`:'')+(a.alt&&a.alt!==nm(a)?`<div class="g">Also shown as ${esc(a.alt)}</div>`:'');
+const extra=a=>(a.cn?'<div class="g">It may only work on the Chinese server</div>':'')+(a.dz?`<button class="ask" data-dia>${a.d} or ${a.dz} diamonds? <u>Tell us which</u></button>`:'')+(a.alt&&a.alt!==nm(a)?`<div class="g">Also shown as ${esc(a.alt)}</div>`:'');
 const task=a=>`<p class="t">${esc(a.t)}</p>${a.tip?`<div class="g">${esc(a.tip)}</div>`:''}`;
 const card=a=>{
   const on=done.has(a.id);
