@@ -300,3 +300,10 @@ footer h2{font-size:17px;margin-bottom:6px}footer p{margin:0 0 10px}
 /* searching: only the results matter */
 .seek{min-height:100vh}.seek .aids{display:none}
 @media(max-width:560px){.wide{display:none}.seek .state{margin-top:0}.seek .state .link,.seek .ord{display:none}.seek #list section:first-of-type{margin-top:0}.seek .none{padding:12px 0}.seek .more{margin:0}}
+
+/* speech bubble to tell us something is wrong */
+.flag{position:absolute;top:2px;right:2px;width:40px;height:40px;display:grid;place-items:center;color:var(--soft);border-radius:3px}.flag svg,.see svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.a:has(.flag) h3{padding-right:26px}.flag:hover{color:var(--on)}.flag:hover svg{transform:scale(1.15)}
+.see{display:flex;gap:8px;align-items:center;margin:8px 0 -8px;font-size:15px;color:var(--soft)}.seek .see{display:none}
+.why{display:grid;gap:0 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:0 0 14px}.db .why label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;margin:0;font-weight:400}.db .why label[hidden]{display:none}.db .why input{width:18px;height:18px;padding:0;accent-color:var(--on);margin:0;flex:none}
+.db #sRep{width:100%;height:46px;border-color:var(--soft);background:var(--bg)}

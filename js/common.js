@@ -61,13 +61,15 @@ const prize=a=>{
   const what=!R.length?'':P?`<button class="what" data-pack aria-expanded="false">${esc(name)}<small>${kind}</small></button>`:`<div class="what">${esc(name)}<small>${esc(kind)}</small></div>`;
   return `<div><div class="rw">${a.d?slot('diamond',a.d+(a.dz?'/'+a.dz:''),a.d+(a.dz?' or '+a.dz:'')+' diamonds'):''}${slot('medal','','Achievement Points')}${R.map(x=>slot(x.f,'',x.n)).join('')}${what}</div>${P?`<ul class="pk" hidden>${P.pack.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`};
 const ask=a=>a.u?`<button class="ask" data-name>${names[a.id]?'You named this one. <u>Change it</u>':'Our translation. <u>Know the real name? Tell us</u>'}</button>`:'';
-const extra=a=>(a.cn?'<div class="g">It may only work on the Chinese server</div>':'')+(a.dz?`<button class="ask" data-dia>${a.d} or ${a.dz} diamonds? <u>Tell us which</u></button>`:'')+(a.alt&&a.alt!==nm(a)?`<div class="g">Also shown as ${esc(a.alt)}</div>`:'');
+const extra=a=>(a.cn?'<button class="ask" data-rep>It may only work on the Chinese server. <u>Could you get it? Tell us</u></button>':'')+(a.dz?`<button class="ask" data-dia>${a.d} or ${a.dz} diamonds? <u>Tell us which</u></button>`:'')+(a.alt&&a.alt!==nm(a)?`<div class="g">Also shown as ${esc(a.alt)}</div>`:'');
 const task=a=>`<p class="t">${esc(a.t)}</p>${a.tip?`<div class="g">${esc(a.tip)}</div>`:''}`;
+// the speech bubble to tell us something is wrong: only where its window exists
+const FLAG='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 3h13v9.500H8.500L5 15.800v-3.300H2.500zM9 5.400v2.800M9 10.200v.05"/></svg>', flag=a=>$('#wRep')?`<button class="flag" data-rep title="Something wrong?" aria-label="Something wrong with ${esc(nm(a))}? Tell us">${FLAG}</button>`:'';
 const card=a=>{
   const on=done.has(a.id);
   return `<article class="a${on?' done':''}"${a.w?` data-w="${a.w}"`:''} id="a${a.id}" data-id="${a.id}"><button class="ck" aria-pressed="${on}" aria-label="${esc(nm(a))}, unlocked"><svg viewBox="0 0 24 24">${STAR}<g class="f">${STAR}</g></svg></button><div>
 <h3>${esc(nm(a))}</h3>${ask(a)}
-${a.h?'<div class="hid"><button class="veil" aria-expanded="false"><i aria-hidden="true">?</i><span>Hidden. How do I get it?</span></button></div>':task(a)}</div>${prize(a)}<div>${extra(a)}${fresh(a)?`<div class="g">New in ${month(newest)}</div>`:''}</div></article>`};
+${a.h?'<div class="hid"><button class="veil" aria-expanded="false"><i aria-hidden="true">?</i><span>Hidden. How do I get it?</span></button></div>':task(a)}</div>${prize(a)}<div>${extra(a)}${fresh(a)?`<div class="g">New in ${month(newest)}</div>`:''}${flag(a)}</div></article>`};
 // marking
 let undo=null,timer;
 function toast(msg,back){const t=$('#toast');t.firstElementChild.textContent=msg;t.lastElementChild.hidden=!back;undo=back;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,6000)}

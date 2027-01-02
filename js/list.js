@@ -70,6 +70,7 @@ $('#list').addEventListener('click',e=>{
   if(e.target.id==='clear'){Object.assign(F,{q:'',st:'all',cat:'',who:''});$('#q').value='';save();return list()}
   const c=e.target.closest('.a');if(!c)return;const id=+c.dataset.id;
   if(e.target.closest('[data-name]'))askName(id);
+  else if(e.target.closest('[data-rep]'))askRep(id);
   else if(e.target.closest('[data-dia]'))askDia(+e.target.closest('.a').dataset.id);
   else if(e.target.closest('[data-pack]')){const b=e.target.closest('button'),p=b.closest('.rw').nextElementSibling;p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}
   else if(e.target.closest('.ck,h3'))toggle(id);
@@ -109,6 +110,14 @@ function askDia(id){asking=id;const a=byId.get(id);$('#pDia').textContent=`The w
   $('#oDia').innerHTML=[a.d,a.dz].sort((x,y)=>x-y).map(n=>`<label><input type="radio" name="n" value="${n}" required><img src="${ROOT}icons/diamond.webp" alt="">${n}</label>`).join('');$('#wDia').showModal()}
 $('#fDia').onsubmit=e=>{e.preventDefault();sendTo(diaMsg());$('#wDia').close()};
 $('#cDia').onclick=async()=>{if(!$('#fDia').reportValidity())return;const m=diaMsg();$('#wDia').close();try{await navigator.clipboard.writeText(m);toast('Message copied')}catch{toast('Could not copy it. Use Send it on X instead')}};
+
+// something wrong with an achievement, or it cannot be done on some server
+const repMsg=()=>{const a=byId.get(asking),d=new FormData($('#fRep')),t=d.get('t').trim().replace(/\s+/g,' ');return `@hallyucinando Love and Deepspace achievement ${a.id} (${nm(a)}): ${d.get('k')}. I play in ${d.get('s')}.${t?' '+t:''}`};
+const repNeed=()=>{const k=new FormData($('#fRep')).get('k')||'',own=/server/.test(k);$('#tRep').required=!!k&&!own;$('#lRep').textContent=!k||own?'Anything else? (optional)':'What does your game say?'};
+function askRep(id){asking=id;const a=byId.get(id),play=$('#sRep').value;$('#fRep').reset();$('#sRep').value=play;$('#pRep').textContent=`About “${nm(a)}”.`;$('#kHave').hidden=!a.cn;repNeed();$('#wRep').showModal();$('#wRep').scrollTop=0}
+$('#fRep').onchange=repNeed;
+$('#fRep').onsubmit=e=>{e.preventDefault();sendTo(repMsg());$('#wRep').close()};
+$('#cRep').onclick=async()=>{if(!$('#fRep').reportValidity())return;const m=repMsg();$('#wRep').close();try{await navigator.clipboard.writeText(m);toast('Message copied')}catch{toast('Could not copy it. Use Send it on X instead')}};
 
 // fill the list from a video of the game: js/video.js does the reading, here are only the steps
 $('#move').onclick=()=>{$('#wMove').showModal();$('#wMove').scrollTop=0};

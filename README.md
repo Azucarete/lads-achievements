@@ -57,7 +57,7 @@ Merged, translated and edited. Names marked on the site as our translation are n
 
 ## Help us
 
-Know an official name or a diamond amount we are missing? Use **Tell us** on that achievement, [open an issue](https://github.com/Azucarete/lads-achievements/issues) or write to [@hallyucinando](https://x.com/hallyucinando) on X.
+Know an official name or a diamond amount we are missing? Use **Tell us** on that achievement. Something wrong, or not available on your server? Tap its speech bubble. You can also [open an issue](https://github.com/Azucarete/lads-achievements/issues) or write to [@hallyucinando](https://x.com/hallyucinando) on X.
 
 ## Structure
 

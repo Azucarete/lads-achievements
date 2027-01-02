@@ -66,6 +66,7 @@
     <div><p><b>Saved only on this device</b>Your phone and your computer do not share it.</p><button id="move">Move my progress</button></div>
   </div>
   <div class="state"><span id="count" aria-live="polite"></span><button class="link" id="allHid">How to get every hidden one</button><label class="ord">Order <select id="ord"><option value="">As in the game</option><option value="d">Most diamonds to earn</option></select></label></div>
+  <p class="see"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.500 3h13v9.500H8.500L5 15.800v-3.300H2.500zM9 5.400v2.800M9 10.200v.05"/></svg>Something wrong, or not available on your server? Tap the speech bubble on that achievement.</p>
   <div id="list"></div>
 </main>
 
@@ -93,6 +94,19 @@
 <h3>Start again</h3><div class="acts"><button id="wipe">Start over</button></div>
 </div></dialog>
 <dialog id="wHid" aria-labelledby="hHid"><div class="dh"><h2 id="hHid">How to get every hidden one</h2><button data-x>Close</button></div><div class="db"><p>Spoilers ahead. Tap one to see what it gives.</p><div id="hl"></div></div></dialog>
+<dialog id="wRep" aria-labelledby="hRep"><div class="dh"><h2 id="hRep">What is wrong with it?</h2><button data-x>Close</button></div><form class="db" id="fRep"><p id="pRep"></p>
+<div class="why">
+<label><input type="radio" name="k" value="it cannot be done on my server" required>I cannot get it on my server</label>
+<label id="kHave"><input type="radio" name="k" value="I have it on my server" required>I do have it on my server</label>
+<label><input type="radio" name="k" value="how to get it is wrong" required>How to get it is wrong</label>
+<label><input type="radio" name="k" value="the reward is wrong" required>The reward is wrong</label>
+<label><input type="radio" name="k" value="the name is wrong" required>The name is wrong</label>
+<label><input type="radio" name="k" value="something is wrong" required>Something else</label>
+</div>
+<label for="sRep">Where do you play?</label><select id="sRep" name="s" required><option value="">Choose one</option><option value="America">America</option><option value="Europe">Europe</option><option value="Mainland China">Mainland China</option><option value="Asia, outside mainland China">Rest of Asia</option><option value="another region">Somewhere else</option></select>
+<label for="tRep" id="lRep">Anything else? (optional)</label><input id="tRep" name="t" maxlength="110" autocomplete="off">
+<div class="acts"><button>Send it on X</button><button type="button" id="cRep">Copy the message</button></div>
+<p>X opens with a post to @hallyucinando ready for you to publish, and we check it before changing it for everyone. A screenshot helps a lot.</p></form></dialog>
 <dialog id="wDia" class="law" aria-labelledby="hDia"><div class="dh"><h2 id="hDia">How many diamonds did you get?</h2><button data-x>Close</button></div><form class="db" id="fDia"><p id="pDia"></p>
 <div class="pick" id="oDia"></div>
 <div class="acts"><button>Send it on X</button><button type="button" id="cDia">Copy the message</button></div>

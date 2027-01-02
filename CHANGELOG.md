@@ -3,6 +3,11 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.4.0] - 2027-01-02
+
+### Added
+- A speech bubble on every achievement to tell us that it cannot be done on your server, or that its name, reward or explanation is wrong.
+
 ## [1.3.3] - 2027-01-02
 
 ### Fixed
