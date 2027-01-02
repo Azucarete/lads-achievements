@@ -3,6 +3,11 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.3.1] - 2027-01-02
+
+### Changed
+- "Order" sits on the right, in line with the list, instead of floating in the middle.
+
 ## [1.3.0] - 2027-01-01
 
 ### Added

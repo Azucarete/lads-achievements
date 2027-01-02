@@ -62,7 +62,7 @@ select{height:44px;border:1px solid var(--line);border-radius:3px;background:var
 
 /* catalogue */
 main{padding-block:14px 72px}
-.state{display:flex;gap:4px 20px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.state{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:15px}
 .state .link{min-height:44px}
 section{margin-top:34px}
 section header{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding-bottom:12px}
@@ -280,8 +280,8 @@ footer h2{font-size:17px;margin-bottom:6px}footer p{margin:0 0 10px}
 
 /* order */
 .state{margin-top:14px}
-.ord{display:flex;align-items:center;gap:8px;color:var(--soft)}.ord select{color:var(--ink)}
-@media(max-width:560px){.ord{order:3;flex-basis:100%}.ord select{flex:1;width:auto}}
+.ord{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--soft)}.ord select{color:var(--ink)}
+@media(max-width:640px){.state .link{margin-left:auto}.ord{flex-basis:100%}.ord select{flex:1;width:auto}}
 
 /* keep it as an app */
 #wApp{width:min(860px,calc(100vw - 24px));max-width:none}
