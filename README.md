@@ -42,7 +42,7 @@
 ## How it works
 
 - A **static site**: HTML, CSS and JavaScript, with no build step, hosted on GitHub Pages. The only library is [Tesseract.js](https://github.com/naptha/tesseract.js), served from this site and loaded only to read a video.
-- Progress is stored **only in your browser**. No accounts, no cookies, no analytics, and nothing is loaded from other companies, which a Content Security Policy enforces. See [Legal and privacy](https://azucarete.github.io/lads-achievements/legal/).
+- Progress is stored **only in your browser**. No accounts, no cookies, no ads, and no code from other companies, which a Content Security Policy enforces. Visits are counted in total with [GoatCounter](https://www.goatcounter.com/help/privacy), and not if the browser asks not to be tracked. See [Legal and privacy](https://azucarete.github.io/lads-achievements/legal/).
 
 ## Where the data comes from
 

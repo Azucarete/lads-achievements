@@ -157,3 +157,9 @@ if('serviceWorker' in navigator&&!DISK){
     // an app that stays open in the background also looks for a new version when you come back to it
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!once&&scrollY<80&&!document.querySelector('dialog[open]')&&!$('#q')?.value){once=true;location.reload()}})}
+
+// counts the visit with GoatCounter: the page without anything after ? or #, where the visitor came from and the
+// width of the screen. Nothing of the list is sent. Only on the published site, and not if the browser asks not to be tracked
+if(location.hostname==='azucarete.github.io'&&window.top===window.self&&!navigator.webdriver&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
+  let from='';try{from=matchMedia('(display-mode:standalone)').matches||navigator.standalone?'app':document.referrer?new URL(document.referrer).origin:''}catch{}
+  try{navigator.sendBeacon('https://lads-atlas.goatcounter.com/count?'+new URLSearchParams({p:location.pathname.replace('/lads-achievements',''),r:from,s:screen.width,rnd:Math.random().toString(36).slice(2,8)}))}catch{}}

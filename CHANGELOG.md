@@ -3,6 +3,11 @@
 All notable changes to this project are written here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.5.0] - 2027-01-02
+
+### Added
+- Visits are counted in total with GoatCounter: no cookies, nothing of your list, and not if your browser asks not to be tracked.
+
 ## [1.4.1] - 2027-01-02
 
 ### Changed
